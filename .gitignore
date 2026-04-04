@@ -12,6 +12,9 @@ android/build/
 *.aab
 local.properties
 
+# Keep gradle wrapper jar (needed for CI)
+!android/gradle/wrapper/gradle-wrapper.jar
+
 # IDE
 .idea/
 .vscode/
