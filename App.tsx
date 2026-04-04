@@ -1,6 +1,6 @@
 import "./global.css";
 
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { SafeAreaView, Text, View } from "react-native";
 import { AndroidAutoModule } from "./src/android-auto/module";
 

@@ -1,4 +1,4 @@
-import { CarPlay, ListTemplate } from "react-native-carplay";
+import { CarPlay, ListTemplate } from "@g4rb4g3/react-native-carplay";
 import { mediaData } from "./media-data";
 
 let listTemplate: ListTemplate | null = null;

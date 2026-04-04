@@ -2,6 +2,10 @@ apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
 
+react {
+    autolinkLibrariesWithApp()
+}
+
 android {
     namespace "com.androidautoapp"
     compileSdk 35
@@ -29,14 +33,9 @@ android {
 
 dependencies {
     implementation "com.facebook.react:react-android"
+    implementation "com.facebook.react:hermes-android"
 
     // Android Auto / Media
     implementation "androidx.media:media:1.7.0"
     implementation "androidx.car.app:app:1.4.0"
-
-    if (hermesEnabled.toBoolean()) {
-        implementation "com.facebook.react:hermes-android"
-    } else {
-        implementation jscFlavor
-    }
 }
