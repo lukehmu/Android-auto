@@ -42,11 +42,23 @@ jobs:
         run: ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK artifact
+        id: upload-apk
         uses: actions/upload-artifact@v4
         with:
           name: android-auto-debug-${{ github.sha }}
           path: android/app/build/outputs/apk/debug/*.apk
           retention-days: 30
+
+      - name: APK build summary
+        run: |
+          APK_SIZE=$(du -sh android/app/build/outputs/apk/debug/*.apk | cut -f1)
+          echo "## Android APK Build" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "- **Status:** Built successfully" >> $GITHUB_STEP_SUMMARY
+          echo "- **APK size:** ${APK_SIZE}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Commit:** \`${{ github.sha }}\`" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Download the APK from the **Artifacts** section at the bottom of this workflow run." >> $GITHUB_STEP_SUMMARY
 
       - name: Create Release APK (on tag)
         if: startsWith(github.ref, 'refs/tags/v')
