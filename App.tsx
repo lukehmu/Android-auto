@@ -1,26 +1,28 @@
 import "./global.css";
 
-import { useEffect } from "react";
-import { SafeAreaView, Text, View } from "react-native";
+import { useCallback, useEffect, useState } from "react";
+import { SafeAreaView } from "react-native";
 import { AndroidAutoModule } from "./src/android-auto/module";
+import { Slideshow } from "./src/photos/slideshow";
 
 export default function App() {
+  const [autoIndex, setAutoIndex] = useState(0);
+
   useEffect(() => {
+    AndroidAutoModule.onPhotoSelect = (index: number) => {
+      setAutoIndex(index);
+    };
     AndroidAutoModule.setup();
     return () => AndroidAutoModule.teardown();
   }, []);
 
+  const handleIndexChange = useCallback((index: number) => {
+    setAutoIndex(index);
+  }, []);
+
   return (
-    <SafeAreaView className="flex-1 bg-gray-900">
-      <View className="flex-1 items-center justify-center px-6">
-        <Text className="text-3xl font-bold text-white mb-2">
-          Android Auto App
-        </Text>
-        <Text className="text-base text-gray-400 text-center">
-          This app provides a media experience for Android Auto. Connect your
-          phone to a car display to get started.
-        </Text>
-      </View>
+    <SafeAreaView className="flex-1 bg-black">
+      <Slideshow initialIndex={autoIndex} onIndexChange={handleIndexChange} />
     </SafeAreaView>
   );
 }

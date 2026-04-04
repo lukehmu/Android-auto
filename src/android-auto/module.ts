@@ -1,40 +1,52 @@
-import { CarPlay, ListTemplate } from "@g4rb4g3/react-native-carplay";
-import { mediaData } from "./media-data";
+import { CarPlay, GridTemplate } from "@g4rb4g3/react-native-carplay";
+import { getPhotos } from "../photos/photo-data";
 
-let listTemplate: ListTemplate | null = null;
+let gridTemplate: GridTemplate | null = null;
+let currentIndex = 0;
 
 export const AndroidAutoModule = {
+  onPhotoSelect: undefined as ((index: number) => void) | undefined,
+
   setup() {
     CarPlay.registerOnConnect(() => {
       console.log("Android Auto connected");
-      this.showMediaBrowser();
+      this.showPhotoGrid();
     });
 
     CarPlay.registerOnDisconnect(() => {
       console.log("Android Auto disconnected");
-      listTemplate = null;
+      gridTemplate = null;
     });
   },
 
-  showMediaBrowser() {
-    listTemplate = new ListTemplate({
-      title: "Media Browser",
-      items: mediaData.map((item) => ({
-        text: item.title,
-        detailText: item.artist,
+  showPhotoGrid() {
+    const photos = getPhotos();
+
+    gridTemplate = new GridTemplate({
+      title: "Photo Slideshow",
+      buttons: photos.map((photo) => ({
+        id: photo.id,
+        titleVariants: [photo.title],
+        image: photo.thumbnail,
       })),
-      onItemSelect: async ({ index }) => {
-        const track = mediaData[index];
-        if (track) {
-          console.log("Selected:", track.title);
+      onButtonPressed: ({ index }) => {
+        currentIndex = index;
+        const photo = photos[index];
+        if (photo) {
+          console.log("Selected photo:", photo.title);
+          this.onPhotoSelect?.(index);
         }
       },
     });
 
-    CarPlay.setRootTemplate(listTemplate);
+    CarPlay.setRootTemplate(gridTemplate);
+  },
+
+  getCurrentIndex() {
+    return currentIndex;
   },
 
   teardown() {
-    listTemplate = null;
+    gridTemplate = null;
   },
 };
